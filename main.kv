@@ -1,0 +1,152 @@
+#:import App kivy.app.App
+
+<MainScreen>:
+    orientation: 'vertical'
+    
+    BoxLayout:
+        size_hint_y: 0.1
+        Button:
+            text: 'Add Files'
+            on_press: root.open_file_chooser()
+        ToggleButton:
+            text: 'Recursive Mode'
+            on_press: root.toggle_recursive(self)
+        Button:
+            text: 'Export JSON'
+            on_press: root.export_json()
+        Button:
+            text: 'Export CSV'
+            on_press: root.export_csv()
+        Button:
+            text: 'Export HTML'
+            on_press: root.export_html()
+        Button:
+            text: 'Compare Sessions'
+            on_press: root.user_profile.show_comparison()
+        ToggleButton:
+            text: 'Dark Mode'
+            on_press: root.toggle_theme()
+    
+    TabbedPanel:
+        do_default_tab: False
+        
+        TabbedPanelItem:
+            text: 'Files'
+            ScrollView:
+                GridLayout:
+                    id: file_list
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        TabbedPanelItem:
+            text: 'Metrics'
+            ScrollView:
+                GridLayout:
+                    id: metrics_list
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        TabbedPanelItem:
+            text: 'Dependencies'
+            ScrollView:
+                GridLayout:
+                    id: graph_list
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        TabbedPanelItem:
+            text: 'Warnings'
+            ScrollView:
+                GridLayout:
+                    id: warnings_list
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        TabbedPanelItem:
+            text: 'AI Insights'
+            ScrollView:
+                GridLayout:
+                    id: ai_insights_list
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+        
+        TabbedPanelItem:
+            text: 'Charts'
+            ScrollView:
+                GridLayout:
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+                    Image:
+                        source: 'assets/charts/loc_chart.png'
+                        size_hint_y: None
+                        height: 300
+                    Image:
+                        source: 'assets/charts/complexity_chart.png'
+                        size_hint_y: None
+                        height: 300
+                    Image:
+                        source: 'assets/charts/import_types.png'
+                        size_hint_y: None
+                        height: 300
+
+<FileItem>:
+    size_hint_y: None
+    height: 50
+    canvas.before:
+        Color:
+            rgba: App.get_running_app().theme['widget_bg_dark' if App.get_running_app().theme['dark_mode'] else 'widget_bg']
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: root.file_path
+    Label:
+        text: f"{root.file_size / 1024:.2f} KB"
+    Label:
+        text: root.last_modified
+    Button:
+        text: 'Remove'
+        size_hint_x: 0.2
+        on_press: root.remove_file()
+
+<AnalysisResultItem>:
+    size_hint_y: None
+    height: 40
+    canvas.before:
+        Color:
+            rgba: App.get_running_app().theme['widget_bg_dark' if App.get_running_app().theme['dark_mode'] else 'widget_bg']
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: root.key
+    Label:
+        text: root.value
+
+<DependencyGraphItem>:
+    size_hint_y: None
+    height: 200
+    canvas.before:
+        Color:
+            rgba: App.get_running_app().theme['widget_bg_dark' if App.get_running_app().theme['dark_mode'] else 'widget_bg']
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<WarningItem>:
+    size_hint_y: None
+    height: 40
+    canvas.before:
+        Color:
+            rgba: App.get_running_app().theme['widget_bg_dark' if App.get_running_app().theme['dark_mode'] else 'widget_bg']
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: root.warning_text

@@ -1,0 +1,24 @@
+name: Code Analysis
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run analysis
+        run: python cli/cli.py . --recursive --output analysis --format json --user ci_user
+      - name: Upload analysis
+        uses: actions/upload-artifact@v3
+        with:
+          name: analysis-report
+          path: analysis.json

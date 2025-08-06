@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Analysis Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        img { max-width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Code Analysis Report</h1>
+    <h2>Metrics</h2>
+    <table>
+        <tr><th>Metric</th><th>Value</th></tr>
+        {% for key, value in project.metrics.items() if key != 'warnings' %}
+        <tr><td>{{ key }}</td><td>{{ value }}</td></tr>
+        {% endfor %}
+    </table>
+    <h2>Warnings</h2>
+    <ul>
+        {% for warning in project.metrics.warnings %}
+        <li>{{ warning }}</li>
+        {% endfor %}
+    </ul>
+    <h2>Dependency Graph</h2>
+    <ul>
+        {% for source, deps in project.graph.items() %}
+        <li>{{ source }} -> {{ deps|join(', ') }}</li>
+        {% endfor %}
+    </ul>
+    <h2>AI Insights</h2>
+    <ul>
+        {% for insight in project.ai_insights %}
+        <li>{{ insight.file }}: {{ insight.query }} - {{ insight.response }}</li>
+        {% endfor %}
+    </ul>
+    <h2>Charts</h2>
+    <img src="file://{{ 'assets/charts/loc_chart.png' }}" alt="LOC Chart">
+    <img src="file://{{ 'assets/charts/complexity_chart.png' }}" alt="Complexity Chart">
+    <img src="file://{{ 'assets/charts/import_types.png' }}" alt="Import Types">
+</body>
+</html>

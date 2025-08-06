@@ -1,0 +1,6 @@
+#!/bin/bash
+python cli/cli.py . --recursive --output pre_commit_analysis --format json --user git_user
+if [ $? -ne 0 ]; then
+    echo "Code analysis failed!"
+    exit 1
+fi
